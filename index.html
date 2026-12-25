@@ -12,6 +12,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -20,123 +21,186 @@ body {
 }
 
 header {
-    padding: 22px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     background: #050c1c;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #17365d;
 }
 
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #20aaff;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.brand h2 {
+    color: #24aaff;
+    font-size: 19px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 20px;
     font-size: 14px;
+}
+
+nav a:hover {
+    color: #24aaff;
 }
 
 .hero {
     padding: 110px 8%;
     text-align: center;
-    background: linear-gradient(135deg,#071126,#102c57);
+    background: linear-gradient(135deg, #071126, #12376a);
 }
 
 .hero h1 {
-    font-size: 48px;
+    font-size: 52px;
     margin-bottom: 20px;
 }
 
 .hero h1 span {
-    color: #20aaff;
+    color: #24aaff;
 }
 
 .hero p {
-    font-size: 18px;
-    color: #c6d4e8;
-    line-height: 1.7;
-    max-width: 700px;
+    max-width: 720px;
     margin: auto;
+    line-height: 1.8;
+    color: #c4d5eb;
+    font-size: 17px;
 }
 
 .button {
     display: inline-block;
-    margin-top: 30px;
-    padding: 15px 30px;
+    padding: 14px 27px;
     background: #168cff;
     color: white;
     text-decoration: none;
-    border-radius: 7px;
+    border-radius: 6px;
+    margin-top: 28px;
     font-weight: bold;
 }
 
+.button:hover {
+    background: #0870d5;
+}
+
 section {
-    padding: 75px 8%;
+    padding: 80px 8%;
     text-align: center;
 }
 
 section h2 {
     font-size: 32px;
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
 .subtitle {
-    color: #aabbd1;
+    color: #a9bdd7;
     margin-bottom: 40px;
+    line-height: 1.7;
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
 }
 
 .card {
     background: #101f39;
     padding: 30px;
+    border: 1px solid #1d416b;
     border-radius: 12px;
-    border: 1px solid #1c416e;
     text-align: left;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #24aaff;
+}
+
+.card .icon {
+    font-size: 30px;
+    margin-bottom: 18px;
 }
 
 .card h3 {
-    color: #20aaff;
+    color: #24aaff;
     margin-bottom: 15px;
 }
 
 .card p {
-    color: #c3cede;
+    color: #c4d2e5;
     line-height: 1.7;
+    font-size: 14px;
+}
+
+.card a {
+    color: #24aaff;
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.about {
+    background: #0c1c35;
 }
 
 .contact {
-    background: #102c57;
+    background: linear-gradient(135deg, #102c57, #071126);
 }
 
 footer {
-    padding: 25px;
+    background: #040a16;
+    padding: 35px 8%;
     text-align: center;
-    color: #aabbd1;
-    background: #050c1c;
+    color: #9aabc0;
+    line-height: 2;
 }
 
-@media(max-width:600px) {
+footer span {
+    color: #24aaff;
+}
+
+@media(max-width: 650px) {
     header {
         flex-direction: column;
-        gap: 18px;
+        gap: 15px;
     }
 
-    nav a {
-        margin: 7px;
-        font-size: 12px;
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
     }
 
     .hero h1 {
-        font-size: 34px;
+        font-size: 35px;
+    }
+
+    section {
+        padding: 60px 6%;
     }
 }
 </style>
@@ -145,104 +209,184 @@ footer {
 <body>
 
 <header>
-    <div class="logo">PROJECT PEGASUS</div>
+
+    <div class="brand">
+        <img src="pegasus-logo.png.png" alt="Project Pegasus Logo">
+        <h2>PROJECT PEGASUS</h2>
+    </div>
 
     <nav>
         <a href="#home">Home</a>
         <a href="#software">Software</a>
         <a href="#services">Services</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
     </nav>
+
 </header>
 
 <div class="hero" id="home">
+
     <h1>Technology Made <span>Accessible.</span></h1>
 
     <p>
-        Welcome to Project Pegasus.
-        We provide software solutions, digital technology
-        services and innovative business solutions for
-        individuals, students and businesses.
+        Welcome to Project Pegasus, your digital technology
+        partner. We provide software solutions, IT services
+        and innovative business technologies for individuals,
+        students and businesses.
     </p>
 
-    <a href="#services" class="button">Explore Our Services</a>
+    <a href="#services" class="button">
+        Explore Our Services
+    </a>
+
 </div>
 
 <section id="software">
+
     <h2>Software Solutions</h2>
-    <p class="subtitle">The right digital tools for your needs.</p>
+
+    <p class="subtitle">
+        Discover digital tools designed to improve productivity
+        and simplify everyday operations.
+    </p>
 
     <div class="cards">
 
         <div class="card">
+            <div class="icon">💻</div>
             <h3>Productivity Software</h3>
-            <p>Discover productivity tools and software
-            solutions for everyday tasks.</p>
+            <p>
+                Explore productivity applications and
+                digital tools for students and professionals.
+            </p>
+            <a href="#contact">Make an enquiry →</a>
         </div>
 
         <div class="card">
+            <div class="icon">🏢</div>
             <h3>Business Software</h3>
-            <p>Explore digital tools that help businesses
-            manage their operations.</p>
+            <p>
+                Discover software solutions for accounting,
+                business management and daily operations.
+            </p>
+            <a href="#contact">Make an enquiry →</a>
         </div>
 
         <div class="card">
-            <h3>Security Solutions</h3>
-            <p>Discover legitimate security software
-            and digital protection solutions.</p>
+            <div class="icon">🛡️</div>
+            <h3>Security Software</h3>
+            <p>
+                Explore legitimate cybersecurity and
+                digital protection products.
+            </p>
+            <a href="#contact">Make an enquiry →</a>
         </div>
 
     </div>
+
 </section>
 
 <section id="services">
-    <h2>Our Digital Services</h2>
-    <p class="subtitle">Practical technology solutions for everyone.</p>
+
+    <h2>Our IT Services</h2>
+
+    <p class="subtitle">
+        Practical technology services for individuals
+        and growing businesses.
+    </p>
 
     <div class="cards">
 
         <div class="card">
+            <div class="icon">🌐</div>
             <h3>Website Development</h3>
-            <p>Professional websites for businesses,
-            organisations and individuals.</p>
+            <p>
+                Professional and responsive websites
+                for businesses and individuals.
+            </p>
+            <a href="#contact">Request a quote →</a>
         </div>
 
         <div class="card">
-            <h3>IT Support</h3>
-            <p>Software configuration, troubleshooting
-            and technical assistance.</p>
-        </div>
-
-        <div class="card">
+            <div class="icon">⚙️</div>
             <h3>Business Automation</h3>
-            <p>Smart digital workflows and AI-assisted
-            business solutions.</p>
+            <p>
+                Digital workflows and AI-assisted
+                solutions to simplify business processes.
+            </p>
+            <a href="#contact">Request a quote →</a>
         </div>
 
         <div class="card">
+            <div class="icon">☁️</div>
             <h3>Hosting & Domains</h3>
-            <p>Assistance with website hosting,
-            domains and business email.</p>
+            <p>
+                Assistance with website hosting,
+                domains and professional email setup.
+            </p>
+            <a href="#contact">Request a quote →</a>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔧</div>
+            <h3>Technical Support</h3>
+            <p>
+                Software configuration, troubleshooting
+                and technology assistance.
+            </p>
+            <a href="#contact">Request a quote →</a>
         </div>
 
     </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <h2>About Project Pegasus</h2>
+
+    <p class="subtitle">
+        Project Pegasus is a digital technology initiative
+        focused on making software and technology services
+        more accessible.
+
+        <br><br>
+
+        Our mission is to help individuals, students and
+        businesses discover practical digital solutions
+        that support productivity and growth.
+    </p>
+
 </section>
 
 <section class="contact" id="contact">
-    <h2>Let's Work Together</h2>
+
+    <h2>Let's Build Something Better</h2>
 
     <p class="subtitle">
-        Have a project or need a digital solution?
-        Get in touch with Project Pegasus.
+        Looking for software, website development or
+        digital technology assistance?
+        Contact Project Pegasus.
     </p>
 
-    <a href="mailto:pegasusolutions56@gmail.com"
-       class="button">Contact Us</a>
+    <a href="mailto:pegasolutions56@gmail.com"
+       class="button">
+        Email Us
+    </a>
+
 </section>
 
 <footer>
-    <p>© 2026 Project Pegasus. All Rights Reserved.</p>
+
+    <p><span>PROJECT PEGASUS</span></p>
+
     <p>Technology Made Accessible.</p>
+
+    <p>Software Solutions | IT Services | Digital Solutions</p>
+
+    <p>© 2026 Project Pegasus. All Rights Reserved.</p>
+
 </footer>
 
 </body>
