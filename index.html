@@ -4,9 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Project Pegasus | Digital Solutions</title>
+<title>Project Pegasus | Digital Marketplace</title>
 
 <style>
+:root {
+    --bg: #071126;
+    --card: #101f39;
+    --blue: #20aaff;
+    --white: #ffffff;
+    --muted: #aabbd1;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -16,20 +24,20 @@
 }
 
 body {
-    background: #071126;
-    color: white;
+    background: var(--bg);
+    color: var(--white);
 }
 
 header {
-    background: #050c1c;
-    padding: 15px 7%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    padding: 15px 7%;
+    background: #050c1c;
     position: sticky;
     top: 0;
-    z-index: 100;
-    border-bottom: 1px solid #17365d;
+    z-index: 1000;
+    border-bottom: 1px solid #203b60;
 }
 
 .brand {
@@ -39,20 +47,19 @@ header {
 }
 
 .brand img {
-    width: 55px;
-    height: 55px;
+    width: 45px;
+    height: 45px;
     object-fit: contain;
-    border-radius: 8px;
 }
 
 .brand h2 {
-    color: #24aaff;
+    color: var(--blue);
     font-size: 19px;
 }
 
 nav {
     display: flex;
-    gap: 25px;
+    gap: 24px;
 }
 
 nav a {
@@ -62,141 +69,286 @@ nav a {
 }
 
 nav a:hover {
-    color: #24aaff;
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid #345477;
+    color: white;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 20px;
 }
 
 .hero {
     padding: 110px 8%;
     text-align: center;
-    background: linear-gradient(135deg, #071126, #12376a);
+    background: radial-gradient(circle at top, #173d70, #071126 70%);
 }
 
 .hero h1 {
-    font-size: 52px;
+    font-size: clamp(35px, 6vw, 58px);
     margin-bottom: 20px;
 }
 
-.hero h1 span {
-    color: #24aaff;
+.hero span {
+    color: var(--blue);
 }
 
 .hero p {
-    max-width: 720px;
+    max-width: 700px;
     margin: auto;
     line-height: 1.8;
-    color: #c4d5eb;
-    font-size: 17px;
+    color: var(--muted);
 }
 
-.button {
+.btn {
     display: inline-block;
-    padding: 14px 27px;
+    padding: 14px 25px;
+    margin-top: 25px;
+    border-radius: 7px;
     background: #168cff;
     color: white;
     text-decoration: none;
-    border-radius: 6px;
-    margin-top: 28px;
+    border: none;
+    cursor: pointer;
     font-weight: bold;
 }
 
-.button:hover {
+.btn:hover {
     background: #0870d5;
+    transform: translateY(-2px);
 }
 
 section {
-    padding: 80px 8%;
-    text-align: center;
+    padding: 75px 8%;
 }
 
-section h2 {
-    font-size: 32px;
-    margin-bottom: 15px;
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 12px;
 }
 
 .subtitle {
-    color: #a9bdd7;
-    margin-bottom: 40px;
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 35px;
     line-height: 1.7;
 }
 
-.cards {
+.search-box {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 25px;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #345477;
+    background: #101f39;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box:focus {
+    border-color: var(--blue);
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter {
+    background: #101f39;
+    color: white;
+    border: 1px solid #345477;
+    padding: 10px 19px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+    background: #168cff;
+    border-color: #168cff;
+}
+
+.grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
+    gap: 22px;
 }
 
 .card {
-    background: #101f39;
-    padding: 30px;
-    border: 1px solid #1d416b;
+    background: var(--card);
+    border: 1px solid #203e65;
     border-radius: 12px;
-    text-align: left;
+    padding: 25px;
     transition: 0.3s;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    border-color: #24aaff;
+    transform: translateY(-7px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 30px #0005;
 }
 
-.card .icon {
-    font-size: 30px;
+.card-icon {
+    font-size: 38px;
     margin-bottom: 18px;
 }
 
 .card h3 {
-    color: #24aaff;
-    margin-bottom: 15px;
+    color: var(--blue);
+    margin-bottom: 13px;
 }
 
 .card p {
-    color: #c4d2e5;
+    color: var(--muted);
     line-height: 1.7;
     font-size: 14px;
 }
 
-.card a {
-    color: #24aaff;
-    display: inline-block;
-    margin-top: 20px;
-    text-decoration: none;
-    font-weight: bold;
+.card .btn {
+    font-size: 13px;
+    margin-top: 18px;
+    padding: 11px 17px;
+}
+
+.no-results {
+    text-align: center;
+    color: var(--muted);
+    grid-column: 1 / -1;
+    padding: 30px;
 }
 
 .about {
     background: #0c1c35;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.faq-item {
+    max-width: 750px;
+    margin: 12px auto;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 19px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 19px 20px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.faq-item.open .faq-answer {
+    display: block;
 }
 
 .contact {
-    background: linear-gradient(135deg, #102c57, #071126);
+    text-align: center;
+    background: linear-gradient(135deg,#102c57,#071126);
 }
 
 footer {
-    background: #040a16;
-    padding: 35px 8%;
     text-align: center;
-    color: #9aabc0;
+    padding: 30px;
+    background: #040a16;
+    color: var(--muted);
     line-height: 2;
 }
 
 footer span {
-    color: #24aaff;
+    color: var(--blue);
 }
 
-@media(max-width: 650px) {
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #101f39;
+    border: 1px solid #345477;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+@media(max-width:700px) {
     header {
-        flex-direction: column;
-        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
     }
 
     nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 20px 0;
     }
 
-    .hero h1 {
-        font-size: 35px;
+    nav.show {
+        display: flex;
+    }
+
+    .hero {
+        padding: 80px 6%;
     }
 
     section {
@@ -211,13 +363,15 @@ footer span {
 <header>
 
     <div class="brand">
-        <img src="pegasus-logo.png.png" alt="Project Pegasus Logo">
+        <img src="pegasus-logo.png.png" alt="Pegasus Logo">
         <h2>PROJECT PEGASUS</h2>
     </div>
 
-    <nav>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+
+    <nav id="navigation">
         <a href="#home">Home</a>
-        <a href="#software">Software</a>
+        <a href="#store">Marketplace</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -230,112 +384,81 @@ footer span {
     <h1>Technology Made <span>Accessible.</span></h1>
 
     <p>
-        Welcome to Project Pegasus, your digital technology
-        partner. We provide software solutions, IT services
-        and innovative business technologies for individuals,
-        students and businesses.
+        Discover software, digital tools and professional
+        technology services designed to make life easier.
+        Welcome to Project Pegasus.
     </p>
 
-    <a href="#services" class="button">
-        Explore Our Services
-    </a>
+    <a href="#store" class="btn">Explore Marketplace →</a>
 
 </div>
 
-<section id="software">
+<section id="store">
 
-    <h2>Software Solutions</h2>
+    <h2 class="section-title">Digital Marketplace</h2>
 
     <p class="subtitle">
-        Discover digital tools designed to improve productivity
-        and simplify everyday operations.
+        Explore digital products and software solutions.
     </p>
 
-    <div class="cards">
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="🔍 Search products and software..."
+        oninput="renderProducts()"
+    >
 
-        <div class="card">
-            <div class="icon">💻</div>
-            <h3>Productivity Software</h3>
-            <p>
-                Explore productivity applications and
-                digital tools for students and professionals.
-            </p>
-            <a href="#contact">Make an enquiry →</a>
-        </div>
+    <div class="filters">
 
-        <div class="card">
-            <div class="icon">🏢</div>
-            <h3>Business Software</h3>
-            <p>
-                Discover software solutions for accounting,
-                business management and daily operations.
-            </p>
-            <a href="#contact">Make an enquiry →</a>
-        </div>
+        <button class="filter active" onclick="setCategory('All',this)">All</button>
 
-        <div class="card">
-            <div class="icon">🛡️</div>
-            <h3>Security Software</h3>
-            <p>
-                Explore legitimate cybersecurity and
-                digital protection products.
-            </p>
-            <a href="#contact">Make an enquiry →</a>
-        </div>
+        <button class="filter" onclick="setCategory('Productivity',this)">Productivity</button>
+
+        <button class="filter" onclick="setCategory('Business',this)">Business</button>
+
+        <button class="filter" onclick="setCategory('Security',this)">Security</button>
 
     </div>
+
+    <div class="grid" id="products"></div>
 
 </section>
 
 <section id="services">
 
-    <h2>Our IT Services</h2>
+    <h2 class="section-title">Our IT Services</h2>
 
-    <p class="subtitle">
-        Practical technology services for individuals
-        and growing businesses.
-    </p>
+    <p class="subtitle">Technology solutions for individuals and businesses.</p>
 
-    <div class="cards">
+    <div class="grid">
 
         <div class="card">
-            <div class="icon">🌐</div>
+            <div class="card-icon">🌐</div>
             <h3>Website Development</h3>
-            <p>
-                Professional and responsive websites
-                for businesses and individuals.
-            </p>
-            <a href="#contact">Request a quote →</a>
+            <p>Modern and responsive websites for businesses and individuals.</p>
+            <button class="btn" onclick="contact('Website Development')">Enquire Now</button>
         </div>
 
         <div class="card">
-            <div class="icon">⚙️</div>
-            <h3>Business Automation</h3>
-            <p>
-                Digital workflows and AI-assisted
-                solutions to simplify business processes.
-            </p>
-            <a href="#contact">Request a quote →</a>
+            <div class="card-icon">🤖</div>
+            <h3>AI Integration</h3>
+            <p>Practical AI-assisted workflows and digital business solutions.</p>
+            <button class="btn" onclick="contact('AI Integration')">Enquire Now</button>
         </div>
 
         <div class="card">
-            <div class="icon">☁️</div>
-            <h3>Hosting & Domains</h3>
-            <p>
-                Assistance with website hosting,
-                domains and professional email setup.
-            </p>
-            <a href="#contact">Request a quote →</a>
+            <div class="card-icon">☁️</div>
+            <h3>Hosting Assistance</h3>
+            <p>Help with website publishing, domains and online presence.</p>
+            <button class="btn" onclick="contact('Hosting Assistance')">Enquire Now</button>
         </div>
 
         <div class="card">
-            <div class="icon">🔧</div>
+            <div class="card-icon">💻</div>
             <h3>Technical Support</h3>
-            <p>
-                Software configuration, troubleshooting
-                and technology assistance.
-            </p>
-            <a href="#contact">Request a quote →</a>
+            <p>Software configuration and general technical assistance.</p>
+            <button class="btn" onclick="contact('Technical Support')">Enquire Now</button>
         </div>
 
     </div>
@@ -344,36 +467,70 @@ footer span {
 
 <section class="about" id="about">
 
-    <h2>About Project Pegasus</h2>
+    <h2 class="section-title">About Pegasus</h2>
 
-    <p class="subtitle">
+    <p>
         Project Pegasus is a digital technology initiative
-        focused on making software and technology services
-        more accessible.
+        focused on making useful software and technology
+        services more accessible.
 
-        <br><br>
-
-        Our mission is to help individuals, students and
-        businesses discover practical digital solutions
-        that support productivity and growth.
+        Our goal is to help individuals, students and
+        businesses use technology to improve productivity
+        and grow.
     </p>
+
+</section>
+
+<section id="faq">
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <p class="subtitle">Some things you might want to know.</p>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            What services do you offer? <span>+</span>
+        </div>
+        <div class="faq-answer">
+            We offer website development, software assistance,
+            digital solutions and technical support.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            How do I request a service? <span>+</span>
+        </div>
+        <div class="faq-answer">
+            Use the enquiry buttons or contact us directly
+            to discuss your requirements.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            Are software products genuine? <span>+</span>
+        </div>
+        <div class="faq-answer">
+            We aim to provide genuine software through
+            authorized providers and legitimate distribution channels.
+        </div>
+    </div>
 
 </section>
 
 <section class="contact" id="contact">
 
-    <h2>Let's Build Something Better</h2>
+    <h2 class="section-title">Let's Work Together</h2>
 
     <p class="subtitle">
-        Looking for software, website development or
-        digital technology assistance?
+        Have a project or need a digital solution?
         Contact Project Pegasus.
     </p>
 
-    <a href="mailto:pegasolutions56@gmail.com"
-       class="button">
-        Email Us
-    </a>
+    <button class="btn" onclick="contact('General Enquiry')">
+        Make an Enquiry
+    </button>
 
 </section>
 
@@ -383,11 +540,241 @@ footer span {
 
     <p>Technology Made Accessible.</p>
 
-    <p>Software Solutions | IT Services | Digital Solutions</p>
+    <p>Software | IT Services | Digital Solutions</p>
 
     <p>© 2026 Project Pegasus. All Rights Reserved.</p>
 
 </footer>
+
+<div class="modal" id="productModal" onclick="closeOutside(event)">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <div id="modalIcon" class="card-icon"></div>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <button class="btn" id="modalEnquiry">Make an Enquiry</button>
+
+    </div>
+
+</div>
+
+<script>
+
+// Replace this placeholder with your real WhatsApp number.
+// Use international format without + or spaces.
+const WHATSAPP_NUMBER = "233XXXXXXXXX";
+
+const products = [
+
+    {
+        name: "Microsoft Office",
+        category: "Productivity",
+        icon: "📄",
+        description: "Productivity software for documents, spreadsheets and presentations. Ask us about legitimate purchasing and setup options."
+    },
+
+    {
+        name: "PDF Solutions",
+        category: "Productivity",
+        icon: "📕",
+        description: "Tools and assistance for creating, editing and managing PDF documents."
+    },
+
+    {
+        name: "Cloud Storage",
+        category: "Business",
+        icon: "☁️",
+        description: "Explore cloud storage options for managing and organising digital files."
+    },
+
+    {
+        name: "Business Tools",
+        category: "Business",
+        icon: "📊",
+        description: "Discover software and digital tools that support everyday business operations."
+    },
+
+    {
+        name: "Security Software",
+        category: "Security",
+        icon: "🛡️",
+        description: "Explore genuine security software and digital protection solutions."
+    },
+
+    {
+        name: "Password Management",
+        category: "Security",
+        icon: "🔐",
+        description: "Learn about secure password management solutions for individuals and businesses."
+    }
+
+];
+
+let activeCategory = "All";
+
+function renderProducts() {
+
+    const container = document.getElementById("products");
+
+    const search = document.getElementById("search").value.toLowerCase();
+
+    const filtered = products.filter(product => {
+
+        const matchesCategory =
+            activeCategory === "All" ||
+            product.category === activeCategory;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search) ||
+            product.description.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    container.innerHTML = "";
+
+    if (filtered.length === 0) {
+
+        container.innerHTML =
+            '<div class="no-results">No matching products found.</div>';
+
+        return;
+
+    }
+
+    filtered.forEach(product => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        const icon = document.createElement("div");
+        icon.className = "card-icon";
+        icon.textContent = product.icon;
+
+        const title = document.createElement("h3");
+        title.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.textContent = product.description;
+
+        const button = document.createElement("button");
+        button.className = "btn";
+        button.textContent = "View Details";
+
+        button.addEventListener("click", () => openModal(product));
+
+        card.append(icon, title, description, button);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+function setCategory(category, button) {
+
+    activeCategory = category;
+
+    document.querySelectorAll(".filter").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    renderProducts();
+
+}
+
+function openModal(product) {
+
+    document.getElementById("modalIcon").textContent = product.icon;
+
+    document.getElementById("modalTitle").textContent = product.name;
+
+    document.getElementById("modalDescription").textContent =
+        product.description;
+
+    document.getElementById("modalEnquiry").onclick = () => {
+        contact(product.name);
+    };
+
+    document.getElementById("productModal").style.display = "flex";
+
+}
+
+function closeModal() {
+
+    document.getElementById("productModal").style.display = "none";
+
+}
+
+function closeOutside(event) {
+
+    if (event.target.id === "productModal") {
+        closeModal();
+    }
+
+}
+
+function toggleFAQ(element) {
+
+    const item = element.parentElement;
+
+    item.classList.toggle("open");
+
+    const symbol = element.querySelector("span");
+
+    symbol.textContent = item.classList.contains("open") ? "−" : "+";
+
+}
+
+function toggleMenu() {
+
+    document.getElementById("navigation").classList.toggle("show");
+
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        document.getElementById("navigation").classList.remove("show");
+    });
+
+});
+
+function contact(item) {
+
+    const message = encodeURIComponent(
+        "Hello Project Pegasus! I am interested in: " + item
+    );
+
+    if (!/^\d{10,15}$/.test(WHATSAPP_NUMBER) ||
+        WHATSAPP_NUMBER.includes("X")) {
+
+        alert("WhatsApp ordering is not configured yet. Please contact us through your business contact details.");
+
+        return;
+
+    }
+
+    window.open(
+        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message,
+        "_blank"
+    );
+
+}
+
+renderProducts();
+
+</script>
 
 </body>
 </html>
